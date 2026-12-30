@@ -4,6 +4,6 @@
   "private": true,
   "description": "New Year 2027 countdown timer with fireworks, confetti celebration mode, and auto-playing YouTube song.",
   "scripts": {
-    "start": "node server.js"
+    "start": "node scripts/dev-server.js"
   }
 }
