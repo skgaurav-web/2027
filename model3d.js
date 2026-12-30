@@ -155,8 +155,10 @@
 
       this.canvas.addEventListener('wheel', (e) => {
         if (!this.interactive || this.style === 'off') return;
+        // Let normal vertical scrolling scroll the page; hold Ctrl/Shift to zoom the 3D model
+        if (!e.ctrlKey && !e.metaKey && !e.shiftKey) return;
         e.preventDefault();
-        this.targetZoom = Math.max(0.76, Math.min(1.24, this.targetZoom - e.deltaY * 0.0008));
+        this.targetZoom = Math.max(0.76, Math.min(1.24, this.targetZoom - e.deltaY * 0.001));
       }, { passive: false });
     }
 

@@ -135,6 +135,27 @@
       </h1>
       <p class="celeb-sub" id="celeb-sub">Here’s to bright beginnings, bold dreams, and unforgettable moments.</p>
 
+      <!-- Rotating New Year Wish Spotlight (syncs with automatic theme changes) -->
+      <div class="wish-spotlight" id="wish-spotlight">
+        <div class="wish-spotlight-top">
+          <span class="wish-theme-badge" id="wish-theme-badge">Champagne Gold</span>
+          <div class="theme-dots" role="group" aria-label="Choose New Year celebration theme">
+            <button type="button" class="theme-dot active" data-theme="gold" title="Champagne Gold" aria-label="Champagne Gold theme"></button>
+            <button type="button" class="theme-dot" data-theme="rose" title="Aurora Rose" aria-label="Aurora Rose theme"></button>
+            <button type="button" class="theme-dot" data-theme="emerald" title="Emerald Gala" aria-label="Emerald Gala theme"></button>
+            <button type="button" class="theme-dot" data-theme="violet" title="Cosmic Violet" aria-label="Cosmic Violet theme"></button>
+            <button type="button" class="theme-dot" data-theme="sunrise" title="First Dawn" aria-label="First Dawn theme"></button>
+          </div>
+        </div>
+        <blockquote class="wish-spotlight-text" id="wish-spotlight-text">
+          “May every sunrise of 2027 bring you peace, courage, and quiet magic.”
+        </blockquote>
+        <div class="wish-spotlight-foot">
+          <span class="wish-spotlight-author" id="wish-spotlight-author">— New Year 2027 Wishes</span>
+          <button type="button" class="wish-next-btn" id="btn-next-wish">Next Wish &amp; Theme ✦</button>
+        </div>
+      </div>
+
       <div class="celeb-elapsed mono" id="celeb-elapsed">
         Celebrating for 00:00:00
       </div>
@@ -160,7 +181,68 @@
       <span class="final-ten-label">Get Ready!</span>
       <span class="final-ten-num mono" id="final-ten-num">10</span>
     </div>
+
+    <a href="#wishes-section" class="scroll-cue" id="scroll-cue">
+      <span>Scroll for 2027 Wishes</span>
+      <span class="scroll-arrow" aria-hidden="true">↓</span>
+    </a>
   </main>
+
+  <!-- Scrollable New Year 2027 Wishes & Themes Section -->
+  <section class="wishes-section" id="wishes-section" aria-label="New Year 2027 Wishes and Themes">
+    <div class="wishes-inner">
+      <div class="wishes-header">
+        <p class="wishes-eyebrow">Celebrate &amp; Share</p>
+        <h2 class="wishes-title">New Year <span id="wishes-year">2027</span> Wishes &amp; Themes</h2>
+        <p class="wishes-desc">
+          When the clock hits midnight, the entire sky automatically shifts through festive wishes themes. Tap any theme below to preview, copy a wish to share, or add your own!
+        </p>
+
+        <div class="wishes-theme-bar">
+          <div class="theme-pills" role="group" aria-label="Preview celebration themes">
+            <button type="button" class="theme-pill" data-theme="gold"><span class="swatch swatch-gold"></span>Champagne Gold</button>
+            <button type="button" class="theme-pill" data-theme="rose"><span class="swatch swatch-rose"></span>Aurora Rose</button>
+            <button type="button" class="theme-pill" data-theme="emerald"><span class="swatch swatch-emerald"></span>Emerald Gala</button>
+            <button type="button" class="theme-pill" data-theme="violet"><span class="swatch swatch-violet"></span>Cosmic Violet</button>
+            <button type="button" class="theme-pill" data-theme="sunrise"><span class="swatch swatch-sunrise"></span>First Dawn</button>
+          </div>
+          <label class="switch-label auto-theme-toggle">
+            <input type="checkbox" id="opt-auto-theme" checked />
+            <span>Auto-cycle theme &amp; wishes after New Year</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Curated + Custom Wishes Grid -->
+      <div class="wishes-grid" id="wishes-grid"></div>
+
+      <!-- Add Custom Wish Form -->
+      <form class="wish-form" id="wish-form">
+        <div class="wish-form-head">
+          <h3>Write Your Own 2027 Wish</h3>
+          <p>Your wish saves locally, joins the wall, and plays in the midnight celebration spotlight.</p>
+        </div>
+        <div class="wish-form-row">
+          <input type="text" id="wish-author-input" class="text-input" placeholder="Your name (optional)" maxlength="40" />
+          <select id="wish-theme-select" class="text-input">
+            <option value="gold">Champagne Gold</option>
+            <option value="rose">Aurora Rose</option>
+            <option value="emerald">Emerald Gala</option>
+            <option value="violet">Cosmic Violet</option>
+            <option value="sunrise">First Dawn</option>
+          </select>
+        </div>
+        <textarea id="wish-message-input" class="text-input wish-textarea" rows="3" maxlength="220" placeholder="Write a warm New Year 2027 wish for yourself, friends, or family..." required></textarea>
+        <div class="wish-form-actions">
+          <button type="submit" class="gold-btn">✨ Add Wish &amp; Pop</button>
+        </div>
+      </form>
+
+      <footer class="wishes-foot">
+        <a href="#stage" class="back-top-link">↑ Back to Countdown Stage</a>
+      </footer>
+    </div>
+  </section>
 
   <!-- YouTube Player Stage (repositions via data-mode: dock | stage | background | hidden) -->
   <div class="yt-shell" id="yt-shell" data-mode="dock" hidden>

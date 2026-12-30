@@ -29,18 +29,28 @@
   box-sizing: border-box;
 }
 
-html,
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  background: var(--bg-deep);
+}
+
 body {
   margin: 0;
   padding: 0;
-  height: 100%;
+  min-height: 100vh;
   width: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: var(--bg-deep);
   color: var(--text-main);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  user-select: none;
 }
 
 .mono {
@@ -259,13 +269,14 @@ body.hud-idle .hud-top {
 .stage {
   position: relative;
   z-index: 10;
-  height: 100%;
+  min-height: 100vh;
+  height: auto;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 72px 20px 28px;
+  padding: 78px 20px 64px;
   text-align: center;
 }
 
@@ -1303,6 +1314,502 @@ kbd {
   display: none !important;
 }
 
+/* =========================================================
+   Post-New-Year Celebration Wishes Themes
+   ========================================================= */
+body[data-celeb-theme="gold"] {
+  --theme-accent: #f6cf67;
+  --theme-accent-2: #ff9d42;
+  --theme-soft: rgba(246, 207, 103, 0.16);
+  --theme-border: rgba(246, 207, 103, 0.42);
+}
+
+body[data-celeb-theme="gold"] .aurora-backdrop {
+  background:
+    radial-gradient(ellipse 68% 54% at 22% 18%, rgba(246, 196, 78, 0.28), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 80% 24%, rgba(255, 136, 62, 0.22), transparent 62%),
+    radial-gradient(ellipse 75% 58% at 50% 88%, rgba(168, 108, 22, 0.24), transparent 68%),
+    linear-gradient(180deg, #090603 0%, #171005 55%, #120a03 100%);
+}
+
+body[data-celeb-theme="rose"] {
+  --theme-accent: #ff85b3;
+  --theme-accent-2: #ffd1a1;
+  --theme-soft: rgba(255, 133, 179, 0.16);
+  --theme-border: rgba(255, 133, 179, 0.44);
+}
+
+body[data-celeb-theme="rose"] .aurora-backdrop {
+  background:
+    radial-gradient(ellipse 70% 54% at 20% 20%, rgba(244, 114, 182, 0.34), transparent 62%),
+    radial-gradient(ellipse 58% 48% at 80% 22%, rgba(251, 146, 60, 0.22), transparent 62%),
+    radial-gradient(ellipse 74% 58% at 50% 86%, rgba(190, 24, 93, 0.24), transparent 68%),
+    linear-gradient(180deg, #0d0512 0%, #200a24 55%, #170818 100%);
+}
+
+body[data-celeb-theme="emerald"] {
+  --theme-accent: #5eead4;
+  --theme-accent-2: #4ade80;
+  --theme-soft: rgba(94, 234, 212, 0.15);
+  --theme-border: rgba(94, 234, 212, 0.42);
+}
+
+body[data-celeb-theme="emerald"] .aurora-backdrop {
+  background:
+    radial-gradient(ellipse 68% 54% at 18% 18%, rgba(52, 211, 153, 0.28), transparent 62%),
+    radial-gradient(ellipse 58% 50% at 82% 24%, rgba(56, 189, 248, 0.22), transparent 62%),
+    radial-gradient(ellipse 76% 58% at 50% 88%, rgba(16, 118, 98, 0.28), transparent 68%),
+    linear-gradient(180deg, #030b0c 0%, #061c1d 55%, #041315 100%);
+}
+
+body[data-celeb-theme="violet"] {
+  --theme-accent: #c4b5fd;
+  --theme-accent-2: #f472b6;
+  --theme-soft: rgba(167, 139, 250, 0.18);
+  --theme-border: rgba(196, 181, 253, 0.44);
+}
+
+body[data-celeb-theme="violet"] .aurora-backdrop {
+  background:
+    radial-gradient(ellipse 68% 54% at 24% 18%, rgba(139, 92, 246, 0.36), transparent 62%),
+    radial-gradient(ellipse 58% 48% at 78% 22%, rgba(232, 121, 249, 0.24), transparent 62%),
+    radial-gradient(ellipse 74% 58% at 50% 88%, rgba(79, 70, 229, 0.28), transparent 68%),
+    linear-gradient(180deg, #070414 0%, #160c32 55%, #0c0720 100%);
+}
+
+body[data-celeb-theme="sunrise"] {
+  --theme-accent: #ffc971;
+  --theme-accent-2: #ff7e6b;
+  --theme-soft: rgba(255, 166, 102, 0.18);
+  --theme-border: rgba(255, 201, 113, 0.46);
+}
+
+body[data-celeb-theme="sunrise"] .aurora-backdrop {
+  background:
+    radial-gradient(ellipse 72% 56% at 50% 88%, rgba(255, 126, 107, 0.34), transparent 65%),
+    radial-gradient(ellipse 62% 50% at 25% 26%, rgba(251, 191, 36, 0.26), transparent 62%),
+    radial-gradient(ellipse 56% 48% at 78% 22%, rgba(244, 114, 182, 0.22), transparent 62%),
+    linear-gradient(180deg, #12081c 0%, #2a1026 52%, #3a171c 100%);
+}
+
+body[data-celeb-theme] .celeb-badge {
+  border-color: var(--theme-border);
+  background: var(--theme-soft);
+  box-shadow: 0 0 32px var(--theme-soft);
+}
+
+body[data-celeb-theme] .wish-spotlight {
+  border-color: var(--theme-border);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.44), 0 0 42px var(--theme-soft);
+}
+
+body[data-celeb-theme] .wish-theme-badge {
+  color: var(--theme-accent);
+  border-color: var(--theme-border);
+  background: var(--theme-soft);
+}
+
+/* Scroll Cue */
+.scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 16, 36, 0.48);
+  color: rgba(248, 245, 236, 0.78);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.scroll-cue:hover {
+  transform: translateY(2px);
+  border-color: var(--gold-2);
+  color: var(--gold-1);
+}
+
+.scroll-arrow {
+  display: inline-block;
+  animation: bounce-down 1.6s ease-in-out infinite;
+}
+
+@keyframes bounce-down {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* Rotating Wish Spotlight inside Celebration Mode */
+.wish-spotlight {
+  width: min(680px, 92vw);
+  margin: 0 auto 20px;
+  padding: 18px 22px;
+  border-radius: 20px;
+  background: rgba(10, 14, 34, 0.62);
+  border: 1px solid rgba(244, 203, 104, 0.36);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+  text-align: left;
+  transition: border-color 0.55s ease, box-shadow 0.55s ease;
+}
+
+.wish-spotlight-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.wish-theme-badge {
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 203, 104, 0.4);
+  background: rgba(244, 203, 104, 0.14);
+  color: var(--gold-1);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: all 0.45s ease;
+}
+
+.theme-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.theme-dot[data-theme="gold"], .swatch-gold { background: linear-gradient(135deg, #fff0b3, #e69d2c); }
+.theme-dot[data-theme="rose"], .swatch-rose { background: linear-gradient(135deg, #ffb6d2, #ec4899); }
+.theme-dot[data-theme="emerald"], .swatch-emerald { background: linear-gradient(135deg, #6ee7b7, #0d9488); }
+.theme-dot[data-theme="violet"], .swatch-violet { background: linear-gradient(135deg, #c4b5fd, #7c3aed); }
+.theme-dot[data-theme="sunrise"], .swatch-sunrise { background: linear-gradient(135deg, #fde68a, #f97316); }
+
+.theme-dot:hover {
+  transform: scale(1.16);
+}
+
+.theme-dot.active {
+  border-color: #ffffff;
+  transform: scale(1.2);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
+}
+
+.wish-spotlight-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2.2vw, 1.32rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #fffbf0;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.wish-spotlight-text.swap {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.wish-spotlight-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.wish-spotlight-author {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.wish-next-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fffaf0;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.wish-next-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: var(--gold-2);
+  transform: translateY(-1px);
+}
+
+/* Scrollable Wishes Section */
+.wishes-section {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  padding: 56px 20px 88px;
+}
+
+.wishes-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.wishes-header {
+  text-align: center;
+  margin-bottom: 34px;
+}
+
+.wishes-eyebrow {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+}
+
+.wishes-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.4vw, 3rem);
+  font-weight: 700;
+  color: #fffaf0;
+}
+
+.wishes-desc {
+  margin: 0 auto 24px;
+  max-width: 650px;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.wishes-theme-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.theme-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.theme-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 17, 38, 0.62);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.16s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.theme-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+
+.theme-pill.active {
+  border-color: var(--theme-border, var(--gold-2));
+  background: var(--theme-soft, rgba(244, 203, 104, 0.18));
+  color: #fff;
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.auto-theme-toggle {
+  justify-content: center;
+  font-size: 0.84rem;
+}
+
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.wish-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(12, 16, 36, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition: transform 0.2s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  user-select: text;
+}
+
+.wish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+}
+
+.wish-card[data-theme="gold"] { border-color: rgba(246, 207, 103, 0.32); }
+.wish-card[data-theme="rose"] { border-color: rgba(255, 133, 179, 0.34); }
+.wish-card[data-theme="emerald"] { border-color: rgba(94, 234, 212, 0.32); }
+.wish-card[data-theme="violet"] { border-color: rgba(196, 181, 253, 0.34); }
+.wish-card[data-theme="sunrise"] { border-color: rgba(255, 201, 113, 0.34); }
+
+.wish-card-tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--gold-1);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.wish-card-text {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.58;
+  color: #fffaf0;
+}
+
+.wish-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.wish-card-author {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.wish-copy-btn {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.wish-copy-btn:hover {
+  background: rgba(244, 203, 104, 0.18);
+  border-color: rgba(244, 203, 104, 0.5);
+}
+
+/* Custom Wish Form */
+.wish-form {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 24px;
+  background: rgba(12, 16, 36, 0.7);
+  border: 1px solid rgba(244, 203, 104, 0.28);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  user-select: text;
+}
+
+.wish-form-head h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--gold-1);
+}
+
+.wish-form-head p {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.wish-form-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 10px;
+}
+
+.wish-textarea {
+  resize: vertical;
+  min-height: 76px;
+}
+
+.wish-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.wishes-foot {
+  margin-top: 32px;
+  text-align: center;
+}
+
+.back-top-link {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(12, 16, 36, 0.54);
+  color: var(--gold-1);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, transform 0.18s ease;
+}
+
+.back-top-link:hover {
+  border-color: var(--gold-2);
+  transform: translateY(-2px);
+}
+
 /* Responsive */
 @media (max-width: 720px) {
   .hud-top {
@@ -1339,7 +1846,8 @@ kbd {
     margin-bottom: 20px;
   }
 
-  .two-col {
+  .two-col,
+  .wish-form-row {
     grid-template-columns: 1fr;
   }
 

@@ -3,7 +3,27 @@
   'use strict';
 
   const STORAGE_KEY = 'nye2027_celebration_settings_v1';
+  const WISHES_KEY = 'nye2027_custom_wishes_v1';
   const DEFAULT_YT_URL = 'https://www.youtube.com/watch?v=1DM0EKCqIl8&list=RD1DM0EKCqIl8&start_radio=1';
+
+  const CELEB_THEMES = [
+    { id: 'gold', label: 'Champagne Gold' },
+    { id: 'rose', label: 'Aurora Rose' },
+    { id: 'emerald', label: 'Emerald Gala' },
+    { id: 'violet', label: 'Cosmic Violet' },
+    { id: 'sunrise', label: 'First Dawn' },
+  ];
+
+  const DEFAULT_WISHES = [
+    { tag: 'Beginnings', theme: 'gold', text: 'May every sunrise of 2027 bring you peace, courage, and quiet magic.', author: '2027 Wishes' },
+    { tag: 'Love', theme: 'rose', text: 'Here’s to louder laughs, deeper friendships, and hearts that feel right at home.', author: '2027 Wishes' },
+    { tag: 'Peace', theme: 'emerald', text: 'Leave every heavy weight behind in 2026 — walk into 2027 lighter, calmer, and proud.', author: '2027 Wishes' },
+    { tag: 'Dreams', theme: 'violet', text: 'May the goals you whispered to yourself become the milestones you celebrate this year.', author: '2027 Wishes' },
+    { tag: 'Joy', theme: 'sunrise', text: 'Wishing you 365 days of fresh energy, unexpected blessings, and unforgettable mornings.', author: '2027 Wishes' },
+    { tag: 'Success', theme: 'gold', text: 'May your hard work bloom, your curiosity grow, and your best chapters begin right now.', author: '2027 Wishes' },
+    { tag: 'Adventure', theme: 'emerald', text: 'Say yes to new roads, brave leaps, and stories you’ll smile about for decades.', author: '2027 Wishes' },
+    { tag: 'Family', theme: 'rose', text: 'Warm tables, good health, and endless gratitude for everyone you hold dear in 2027.', author: '2027 Wishes' },
+  ];
 
   const els = {
     body: document.body,
@@ -43,6 +63,19 @@
     celebYear: document.getElementById('celeb-year'),
     celebSub: document.getElementById('celeb-sub'),
     celebElapsed: document.getElementById('celeb-elapsed'),
+    wishThemeBadge: document.getElementById('wish-theme-badge'),
+    wishSpotlightText: document.getElementById('wish-spotlight-text'),
+    wishSpotlightAuthor: document.getElementById('wish-spotlight-author'),
+    btnNextWish: document.getElementById('btn-next-wish'),
+    themeDots: Array.from(document.querySelectorAll('.theme-dot')),
+    themePills: Array.from(document.querySelectorAll('.theme-pill')),
+    optAutoTheme: document.getElementById('opt-auto-theme'),
+    wishesGrid: document.getElementById('wishes-grid'),
+    wishesYear: document.getElementById('wishes-year'),
+    wishForm: document.getElementById('wish-form'),
+    wishAuthorInput: document.getElementById('wish-author-input'),
+    wishThemeSelect: document.getElementById('wish-theme-select'),
+    wishMessageInput: document.getElementById('wish-message-input'),
     btnCelebPop: document.getElementById('btn-celeb-pop'),
     btnCelebReplay: document.getElementById('btn-celeb-replay'),
     btnCelebBack: document.getElementById('btn-celeb-back'),
@@ -115,6 +148,21 @@
     }
   }
 
+  function loadCustomWishes() {
+    try {
+      const list = JSON.parse(localStorage.getItem(WISHES_KEY) || '[]');
+      return Array.isArray(list) ? list : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveCustomWishes(list) {
+    try {
+      localStorage.setItem(WISHES_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
   function saveSettings() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -130,6 +178,7 @@
         snowLevel: state.snowLevel,
         modelStyle: state.modelStyle,
         interactiveMode: state.interactiveMode,
+        autoThemeCycle: state.autoThemeCycle,
         sfxEnabled: state.sfxEnabled,
         ambientSparks: state.ambientSparks,
       }));
@@ -165,6 +214,10 @@
     snowLevel: saved.snowLevel || 'cozy',
     modelStyle: saved.modelStyle || 'snowglobe',
     interactiveMode: saved.interactiveMode !== undefined ? Boolean(saved.interactiveMode) : true,
+    autoThemeCycle: saved.autoThemeCycle !== undefined ? Boolean(saved.autoThemeCycle) : true,
+    celebTheme: 'gold',
+    wishIndex: 0,
+    customWishes: loadCustomWishes(),
     sfxEnabled: saved.sfxEnabled !== undefined ? Boolean(saved.sfxEnabled) : true,
     ambientSparks: saved.ambientSparks !== undefined ? Boolean(saved.ambientSparks) : true,
   };
@@ -338,6 +391,7 @@
     els.brandYear.textContent = state.targetLabelYear;
     els.heroYear.textContent = state.targetLabelYear;
     els.celebYear.textContent = state.targetLabelYear;
+    els.wishesYear.textContent = state.targetLabelYear;
     els.eyebrow.textContent = options.eyebrow || 'Counting down to midnight';
     els.targetSubtitle.textContent = options.subtitle || formatTargetSubtitle(state.targetDate);
     els.customTargetInput.value = toDatetimeLocalValue(state.targetDate);
@@ -378,6 +432,9 @@
 
     fx.startCelebration();
     model3d.setCelebrating(true);
+    applyCelebTheme(state.celebTheme || 'gold');
+    showWishAt(state.wishIndex, false);
+    startThemeCycle();
 
     if (state.ytVideoId && state.ytAutoplayOnChange) {
       yt.playForCelebration();
@@ -386,6 +443,8 @@
 
   function exitCelebrationMode(resetTo2027 = false) {
     state.celebrationMode = false;
+    stopThemeCycle();
+    clearCelebTheme();
     fx.stopCelebration();
     model3d.setCelebrating(false);
     els.body.classList.remove('mode-celebration');
@@ -518,6 +577,110 @@
     els.btnControls.setAttribute('aria-expanded', 'false');
   }
 
+  function getAllWishes() {
+    return [...state.customWishes, ...DEFAULT_WISHES];
+  }
+
+  let themeCycleTimer = null;
+
+  function applyCelebTheme(themeId) {
+    const theme = CELEB_THEMES.find((t) => t.id === themeId) || CELEB_THEMES[0];
+    state.celebTheme = theme.id;
+    els.body.setAttribute('data-celeb-theme', theme.id);
+    els.wishThemeBadge.textContent = theme.label;
+    els.themeDots.forEach((d) => d.classList.toggle('active', d.getAttribute('data-theme') === theme.id));
+    els.themePills.forEach((p) => p.classList.toggle('active', p.getAttribute('data-theme') === theme.id));
+  }
+
+  function clearCelebTheme() {
+    els.body.removeAttribute('data-celeb-theme');
+    els.themeDots.forEach((d) => d.classList.toggle('active', d.getAttribute('data-theme') === 'gold'));
+    els.themePills.forEach((p) => p.classList.remove('active'));
+  }
+
+  function showWishAt(index, animate = true) {
+    const all = getAllWishes();
+    if (!all.length) return;
+    state.wishIndex = ((index % all.length) + all.length) % all.length;
+    const wish = all[state.wishIndex];
+
+    const render = () => {
+      els.wishSpotlightText.textContent = `“${wish.text}”`;
+      els.wishSpotlightAuthor.textContent = `— ${wish.author || '2027 Wishes'}`;
+      applyCelebTheme(wish.theme || CELEB_THEMES[state.wishIndex % CELEB_THEMES.length].id);
+      els.wishSpotlightText.classList.remove('swap');
+    };
+
+    if (animate) {
+      els.wishSpotlightText.classList.add('swap');
+      setTimeout(render, 220);
+    } else {
+      render();
+    }
+  }
+
+  function startThemeCycle() {
+    stopThemeCycle();
+    if (!state.autoThemeCycle) return;
+    themeCycleTimer = setInterval(() => {
+      if (state.celebrationMode && state.autoThemeCycle) {
+        showWishAt(state.wishIndex + 1, true);
+      }
+    }, 10000);
+  }
+
+  function stopThemeCycle() {
+    clearInterval(themeCycleTimer);
+    themeCycleTimer = null;
+  }
+
+  function renderWishesGrid() {
+    const all = getAllWishes();
+    els.wishesGrid.innerHTML = '';
+    all.forEach((w) => {
+      const card = document.createElement('article');
+      card.className = 'wish-card';
+      card.setAttribute('data-theme', w.theme || 'gold');
+
+      const top = document.createElement('div');
+      const tag = document.createElement('span');
+      tag.className = 'wish-card-tag';
+      tag.textContent = w.tag || 'Wish';
+      const p = document.createElement('p');
+      p.className = 'wish-card-text';
+      p.style.marginTop = '10px';
+      p.textContent = `“${w.text}”`;
+      top.appendChild(tag);
+      top.appendChild(p);
+
+      const foot = document.createElement('div');
+      foot.className = 'wish-card-foot';
+      const author = document.createElement('span');
+      author.className = 'wish-card-author';
+      author.textContent = `— ${w.author || '2027 Wishes'}`;
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'wish-copy-btn';
+      copyBtn.textContent = 'Copy';
+      copyBtn.addEventListener('click', async () => {
+        const shareText = `${w.text} — Happy New Year 2027! ✨`;
+        try {
+          await navigator.clipboard.writeText(shareText);
+          copyBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+        } catch (_) {
+          showToast('Select the wish text to copy!');
+        }
+      });
+      foot.appendChild(author);
+      foot.appendChild(copyBtn);
+
+      card.appendChild(top);
+      card.appendChild(foot);
+      els.wishesGrid.appendChild(card);
+    });
+  }
+
   function syncSfxUI() {
     fx.sfx.setEnabled(state.sfxEnabled);
     els.optSfx.checked = state.sfxEnabled;
@@ -639,7 +802,7 @@
 
     // Click sky for interactive sparkle pops (before midnight) or full fireworks (celebration mode)
     document.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('button, input, select, aside, .yt-shell, .unmute-banner, .hud-top, #model-canvas')) return;
+      if (e.target.closest('button, a, input, textarea, select, form, aside, .yt-shell, .unmute-banner, .hud-top, .wish-card, .wish-spotlight, #model-canvas')) return;
       if (state.interactiveMode) {
         skyDrag = true;
       }
@@ -686,7 +849,59 @@
     });
     els.btnTest10s.addEventListener('click', startTest10s);
 
-    // Celebration buttons
+    // Celebration buttons & Wishes theme switcher
+    els.btnNextWish.addEventListener('click', () => {
+      fx.sfx.unlock();
+      showWishAt(state.wishIndex + 1, true);
+      fx.popMiniSpark(window.innerWidth / 2, window.innerHeight * 0.45);
+      startThemeCycle();
+    });
+
+    const handleThemeClick = (themeId) => {
+      fx.sfx.unlock();
+      applyCelebTheme(themeId);
+      const matchIdx = getAllWishes().findIndex((w) => w.theme === themeId);
+      if (matchIdx >= 0) {
+        state.wishIndex = matchIdx;
+        els.wishSpotlightText.textContent = `“${getAllWishes()[matchIdx].text}”`;
+        els.wishSpotlightAuthor.textContent = `— ${getAllWishes()[matchIdx].author || '2027 Wishes'}`;
+      }
+      const themeObj = CELEB_THEMES.find((t) => t.id === themeId);
+      showToast(`Theme: ${themeObj ? themeObj.label : themeId} ✨`);
+    };
+
+    els.themeDots.forEach((dot) => {
+      dot.addEventListener('click', () => handleThemeClick(dot.getAttribute('data-theme')));
+    });
+    els.themePills.forEach((pill) => {
+      pill.addEventListener('click', () => handleThemeClick(pill.getAttribute('data-theme')));
+    });
+
+    els.optAutoTheme.addEventListener('change', () => {
+      state.autoThemeCycle = els.optAutoTheme.checked;
+      saveSettings();
+      if (state.celebrationMode && state.autoThemeCycle) startThemeCycle();
+      else stopThemeCycle();
+    });
+
+    els.wishForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const message = els.wishMessageInput.value.trim();
+      if (!message) return;
+      const author = els.wishAuthorInput.value.trim() || 'Guest';
+      const theme = els.wishThemeSelect.value || 'gold';
+      const newWish = { tag: 'Your Wish', theme, text: message, author };
+      state.customWishes.unshift(newWish);
+      saveCustomWishes(state.customWishes);
+      renderWishesGrid();
+      els.wishMessageInput.value = '';
+      fx.sfx.unlock();
+      fx.popBurst();
+      applyCelebTheme(theme);
+      showWishAt(0, true);
+      showToast('Your 2027 wish is live! 🎉');
+    });
+
     els.btnCelebPop.addEventListener('click', () => {
       fx.sfx.unlock();
       fx.grandOpening();
@@ -947,8 +1162,10 @@
     els.dateWatchPill.textContent = state.autoDateRollover ? 'Watching' : 'Timer Only';
     els.dateWatchPill.setAttribute('data-state', state.autoDateRollover ? 'armed' : 'ready');
     els.optAmbientSparks.checked = state.ambientSparks;
+    els.optAutoTheme.checked = state.autoThemeCycle;
     els.segButtons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-intensity') === state.intensity));
 
+    renderWishesGrid();
     applyDisplayMode(state.ytDisplayMode);
     bindEvents();
     updateYouTubeUI();
